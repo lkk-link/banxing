@@ -3,12 +3,12 @@
 body,button,input,select,textarea{font-family:var(--font-ui);font-synthesis:none}
 body{font-weight:400;letter-spacing:normal;text-rendering:auto}
 button,input,select,textarea{letter-spacing:normal}
-h1,h2,h3,.brand strong,.chat-heading strong,.section-title h2,.page-heading h1,.hero h1{font-weight:600;letter-spacing:0}
+h1,h2,h3,.brand strong,.section-title h2,.page-heading h1{font-weight:600;letter-spacing:0}
 .brand strong{font-size:22px;letter-spacing:.02em}
 .nav-btn{font-weight:400}.nav-btn.active,.button,.picker-trigger,.setting-row strong{font-weight:500}
 .message{font-size:14px;line-height:1.8}.message .bubble strong{font-weight:600}.message .role{font-size:11px;font-weight:400}
 #chat-input{font-size:14px;line-height:1.7;font-weight:400}#chat-input::placeholder{font-weight:400;letter-spacing:0}
-.chat-heading strong{font-size:14px}.chat-heading span:not(.tiny-label){line-height:1.6}
+
 .knowledge-card h2,.daily-intro h1{font-weight:600;letter-spacing:0}.knowledge-definition{line-height:1.8}
 .daily-term strong{font-weight:600}.daily-term p{font-size:13px;line-height:1.75}
 .composer-tools{align-items:center;gap:4px}

@@ -9,7 +9,7 @@
 
 /* Keep account information and actions as two balanced groups. */
 .connection-settings .account-box{display:flex;align-items:center;flex-wrap:wrap;gap:16px;padding:18px 20px;margin:0 0 16px;border-radius:16px}
-.connection-settings .account-box .avatar{flex:0 0 36px;width:36px;height:36px}
+
 .connection-settings .account-text{flex:1 1 170px;min-width:0}
 .connection-settings .account-text strong{font-size:14px;font-weight:600;line-height:1.5}
 .connection-settings .account-text p{margin:5px 0 0;font-size:11px;line-height:1.65}

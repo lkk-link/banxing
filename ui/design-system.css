@@ -31,7 +31,7 @@ button:disabled { opacity:.5; cursor:not-allowed; }
 a { color:var(--focus); text-underline-offset:3px; }
 svg { flex-shrink:0; }
 h1,h2,h3 { letter-spacing:0; color:var(--text); }
-.eyebrow,.hero-art,.empty-icon,.orb { display:none; }
+
 .sidebar { width:196px; padding:24px 12px 16px; background:var(--sidebar-surface); border-right:1px solid var(--border); backdrop-filter:none; z-index:2; }
 .brand { margin:0 12px 32px; gap:10px; }
 .brand-mark { width:30px; height:30px; border-radius:8px; background:none; box-shadow:none; }
@@ -69,7 +69,7 @@ h1,h2,h3 { letter-spacing:0; color:var(--text); }
 .page-heading,.home-welcome { margin:0 0 28px; align-items:center; gap:16px; }
 .page-heading h1,.home-welcome h1 { margin:0; font-size:26px; line-height:1.35; font-weight:650; }
 .page-heading p,.home-welcome p { margin:8px 0 0; color:var(--muted); font-size:13px; line-height:1.65; max-width:68ch; }
-.panel,.goal-card,.profile-card,.task-row,.month-card,.feed-card,.daily-plan { border:1px solid var(--border); border-radius:10px; background:var(--surface); box-shadow:none; }
+.panel,.goal-card,.profile-card,.month-card,.feed-card,.daily-plan { border:1px solid var(--border); border-radius:10px; background:var(--surface); box-shadow:none; }
 .panel { padding:22px; }
 .button { min-height:36px; padding:7px 13px; font-size:13px; border-radius:6px; font-weight:500; box-shadow:none; }
 .button.small { min-height:32px; padding:5px 10px; font-size:12px; }
@@ -272,7 +272,7 @@ dialog::backdrop { background:#0e15234d; backdrop-filter:none; }
   .chat-messages { padding:24px max(20px,calc((100% - 680px)/2)); }
   .chat-footer { padding:12px max(20px,calc((100% - 680px)/2)) 20px; }
   .chat-welcome { max-width:480px; }
-  .goal-grid { grid-template-columns:1fr; }
+
 }
 @media(max-width:560px) {
   .body-grid>main { padding:22px 16px 32px; }
@@ -327,7 +327,7 @@ dialog::backdrop { background:#0e15234d; backdrop-filter:none; }
 .chat-suggestions button { background:var(--surface); }
 .body-grid>main { padding-inline:clamp(24px,5vw,76px); }
 #main[data-page=today]>.home-calendar-stage,#main[data-page=today]>.home-viewbar,#main[data-page=today]>.home-advice { max-width:1120px; }
-.home-period-nav.is-reserved { display:none; }
+
 .home-period-nav { margin-left:auto; }
 .home-calendar-stage { min-height:0; }
 .home-calendar-content { padding:0; }
@@ -339,13 +339,13 @@ dialog::backdrop { background:#0e15234d; backdrop-filter:none; }
 .knowledge-card { border:1px solid var(--border); border-radius:10px; background:var(--surface); padding:22px; backdrop-filter:none; box-shadow:none; }
 .knowledge-card h2 { font-size:21px; letter-spacing:0; }
 .knowledge-example { border-radius:6px; background:var(--surface-2); }
-.knowledge-source,.knowledge-check,.knowledge-number,.message .bubble a { color:var(--focus); }
+.knowledge-source,.knowledge-check,.message .bubble a { color:var(--focus); }
 .knowledge-source { font-size:12px; }
 .knowledge-card summary { font-size:13px; }
 .learning-tabs [aria-selected=true] { background:var(--selected); color:var(--focus); box-shadow:none; }
 .learning-preferences textarea,.learning-known textarea { border-radius:6px; }
 .learning-empty h2 { font-size:18px; }
-.learning-sun,.learning-pending-dot { display:none; }
+
 .classic-current,.classic-history-item { box-shadow:none; border-radius:10px; }
 .classic-title { font-size:23px; }
 .classic-history>summary { font-size:13px; }

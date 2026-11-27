@@ -20,9 +20,5 @@
 .color-picker footer [data-color-save]{background:var(--action,var(--accent));color:white}
 .color-picker footer button[data-color-save]:hover{background:var(--action,var(--accent));color:white;box-shadow:inset 0 0 0 999px #00000012}
 .color-picker footer button:disabled{opacity:.4;cursor:not-allowed}
-:root[data-glass=on] .color-picker{background:var(--elevated);backdrop-filter:blur(26px) saturate(1.2)}
-@media(prefers-reduced-transparency:reduce){:root[data-glass=on] .color-picker{background:var(--surface);backdrop-filter:none}}
 
 .color-picker:focus{outline:none}.color-plane:focus-visible{outline:2px solid var(--accent)}
-
-.settings-section .setting-row>.color-control{align-items:center;align-self:center;flex:0 0 auto;gap:0}.color-control .color-trigger{margin:0;flex-shrink:0}

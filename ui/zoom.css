@@ -10,9 +10,9 @@
 .zoom-picker:popover-open{opacity:1;transform:none}@starting-style{.zoom-picker:popover-open{opacity:0;transform:translateY(-4px)}}
 .zoom-picker button{display:flex;align-items:center;width:100%;min-height:36px;padding:8px 11px;margin:2px 0;border:0;border-radius:10px;background:transparent;color:var(--text);font:inherit;font-size:12px;text-align:left}
 .zoom-picker button:hover,.zoom-picker button:focus-visible{background:var(--tint);outline:none}.zoom-picker [aria-selected=true]{background:var(--selected);font-weight:600}.zoom-picker [aria-selected=true]::after{content:'✓';margin-left:auto;color:var(--accent)}
-:root[data-glass=on] .zoom-picker{background:var(--elevated);backdrop-filter:blur(24px)}
+
 @media(prefers-reduced-motion:reduce){.zoom-picker,.zoom-combobox svg{transition:none;transform:none}}
-@media(prefers-reduced-transparency:reduce){:root[data-glass=on] .zoom-picker{background:var(--surface);backdrop-filter:none}}
+
 .zoom-combobox>span{margin-left:2px;line-height:20px}
 /* At high zoom the navigation becomes a compact top row instead of squeezing the page. */
 @media(max-width:420px){
@@ -26,8 +26,8 @@
  .topbar .titlebar-button{width:32px;min-width:32px;flex-basis:32px;height:30px;min-height:30px}
  main{padding:14px 10px}.panel,.settings-section{padding:14px}.settings-section .setting-row{gap:8px;flex-wrap:wrap}
  .settings-section .setting-row>div:first-child{flex-basis:100%}.settings-section .setting-row>.toggle{margin-left:auto}
- .theme-presets{flex-wrap:wrap}.style-preset{flex:1 1 70px}
- .page-heading h1,.hero h1{font-size:22px}.metrics{grid-template-columns:1fr}.account-box .account-text{min-width:0}
+
+ .page-heading h1{font-size:22px}.account-box .account-text{min-width:0}
  .composer-bottom,.picker-bar{flex-wrap:wrap}.model-controls{min-width:0}.model-trigger{min-width:0}
  .chat-footer{max-height:70%;overflow:auto;padding:8px}.chat-messages{min-height:24px;padding:10px}
  .setting-input,.settings-section .setting-row>.setting-input{max-width:100%}

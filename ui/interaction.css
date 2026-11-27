@@ -5,7 +5,7 @@
 .plan-empty strong{font-size:14px;font-weight:500;color:var(--muted)}
 .chat-welcome{padding:28px 4px}
 .chat-welcome h3{font-size:20px;font-weight:550;line-height:1.5;margin:18px 0}
-.chat-welcome .orb{width:44px;height:44px;font-size:25px;margin-bottom:16px;box-shadow:none;filter:none}
+
 .news-channel .news-row-toggle small{white-space:nowrap}
 
 /* Predictable hit areas and one restrained press response. */

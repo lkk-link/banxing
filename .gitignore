@@ -19,8 +19,3 @@ agent-runtime/
 !/models/Xenova/
 !/models/Xenova/opus-mt-en-zh/
 !/models/Xenova/opus-mt-en-zh/download-manifest.json
-
-# Older design drafts and machine-specific verification notes stay local.
-/DESIGN*.md
-/VERIFICATION.md
-/docs/superpowers/specs/

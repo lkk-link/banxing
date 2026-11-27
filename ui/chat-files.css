@@ -1,4 +1,4 @@
-.project-bar{display:flex;align-items:center;min-height:36px;padding:4px 16px 0;flex:none;min-width:0}
+
 #project-toggle{display:flex;gap:7px;align-items:center;max-width:100%;padding:7px 10px;border-radius:11px;color:var(--muted);font-size:12px;background:transparent;text-align:left}
 #project-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#project-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;flex:none}
 #project-toggle:hover{background:var(--selected);color:var(--accent)}

@@ -44,7 +44,7 @@ p { text-wrap:pretty; }
   line-height:1.4;
 }
 .daily-intro h1 { font-size:24px; }
-.message .bubble,.message:not(.user) .bubble,.knowledge-definition,.classic-summary,.news-body {
+.message .bubble,.message:not(.user) .bubble,.knowledge-definition,.classic-summary{
   font-size:var(--type-reading);
   line-height:1.85;
   line-break:strict;

@@ -18,9 +18,7 @@
  :root select:not([multiple]) option:disabled{opacity:.45;cursor:not-allowed}
  :root select:not([multiple]) optgroup{padding:4px;color:var(--muted);font-size:11px}
  :root[data-theme=dark] select:not([multiple]) option::checkmark{background:color-mix(in srgb,var(--accent) 65%,white)}
- :root[data-glass=on] select:not([multiple])::picker(select){background:var(--elevated);backdrop-filter:blur(24px) saturate(1.25)}
- :root[data-glow=on] select:not([multiple]):hover,:root[data-glow=on] select:not([multiple]):open{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--surface) 65%,transparent),0 0 15px color-mix(in srgb,var(--accent) 13%,transparent)}
- :root[data-glow=on] select:not([multiple])::picker(select){box-shadow:inset 0 1px 0 #ffffff21,0 12px 36px #10182824,0 0 20px color-mix(in srgb,var(--accent) 9%,transparent)}
+
  @media(prefers-reduced-motion:reduce){:root select:not([multiple]),:root select:not([multiple])::picker-icon,:root select:not([multiple])::picker(select),:root select:not([multiple]) option{transition:none;transform:none}}
  @media(prefers-reduced-transparency:reduce){:root select:not([multiple])::picker(select){background:var(--surface)!important;backdrop-filter:none!important}}
 }
