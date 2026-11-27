@@ -1,0 +1,5 @@
+.picker-popover.soft-popover{opacity:0;transform:translateY(6px) scale(.975);transform-origin:center;transition:opacity 180ms ease,transform 220ms cubic-bezier(.22,1,.36,1),display 220ms allow-discrete,overlay 220ms allow-discrete}
+.picker-popover.soft-popover:popover-open{opacity:1;transform:translateY(0) scale(1);animation:none}
+.picker-popover.soft-popover:not(:popover-open){pointer-events:none}
+@starting-style{.picker-popover.soft-popover:popover-open{opacity:0;transform:translateY(6px) scale(.975)}}
+@media(prefers-reduced-motion:reduce){.picker-popover.soft-popover{transition:none;transform:none}}

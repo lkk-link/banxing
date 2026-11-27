@@ -1,0 +1,53 @@
+/* The companion keeps its character; its controls follow the main workspace. */
+:root{font-family:"Segoe UI","Noto Sans SC","Microsoft YaHei UI",sans-serif;color:#20252d;--pet-bg:#fff;--pet-border:#dce1e8;--pet-muted:#5f6875;--pet-field:#f5f6f8;--pet-link:#315fbd;--pet-action:#315fbd;--pet-hover:#eaf0fb;--pet-error:#a12b32;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+body.dark{color:#edf0f5;--pet-bg:#232a33;--pet-border:#47515e;--pet-muted:#b6becb;--pet-field:#2c333d;--pet-link:#abc5ff;--pet-hover:#2e3b52;--pet-error:#ffb3b7;color-scheme:dark}
+::selection{background:var(--pet-hover);color:inherit}
+::-webkit-scrollbar{width:7px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--pet-border);border:2px solid var(--pet-bg);border-radius:8px}
+button,textarea{font:inherit}
+button{cursor:pointer;-webkit-app-region:no-drag;transition:background-color 140ms ease-out}
+button:focus-visible{outline:2px solid var(--pet-link);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+#bubble{position:absolute;left:10px;right:10px;top:10px;bottom:85px;background:var(--pet-bg);border:1px solid var(--pet-border);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+#bubble[hidden],#pet-recovery[hidden],#activity[hidden],.pet-actions [hidden],#send[hidden],#stop[hidden]{display:none}
+header{display:flex;align-items:center;padding:6px 10px;border-bottom:1px solid var(--pet-border);gap:4px;font-size:12px;flex-shrink:0}
+.drag{flex:1;align-self:stretch;min-height:30px;-webkit-app-region:drag;color:var(--pet-muted)}
+header button{border:0;color:var(--pet-muted);background:transparent;font-size:20px;border-radius:6px;width:32px;height:32px;line-height:1}
+header button:hover{background:var(--pet-field);color:inherit}
+#pet-content{flex:1;min-height:0;overflow:auto;padding:14px 16px 6px;overscroll-behavior:contain}
+h2{font-size:17px;line-height:1.5;margin:0 0 8px;font-weight:600;overflow-wrap:anywhere}
+p{font-size:13px;line-height:1.75;margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+#recent{font-size:13px;line-height:1.75;color:var(--pet-muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.pet-actions{display:flex;flex-wrap:wrap;gap:4px;padding:8px 12px;flex-shrink:0}
+.pet-actions button{border:0;background:transparent;color:var(--pet-link);border-radius:6px;padding:6px 8px;font-size:12px;min-height:32px}
+.pet-actions button:hover{background:var(--pet-hover)}
+#pet-chat{display:flex;gap:8px;margin:0 12px 10px;padding:7px;background:var(--pet-field);border:1px solid var(--pet-border);border-radius:8px;flex-shrink:0}
+#pet-chat:focus-within{outline:2px solid var(--pet-link);outline-offset:1px}
+textarea{flex:1;resize:none;min-width:0;outline:0;background:transparent;border:0;color:inherit;font-size:13px;line-height:1.6;padding:4px;caret-color:var(--pet-link)}
+textarea::placeholder{color:var(--pet-muted);opacity:1}
+textarea:focus-visible{outline:0}
+#send,#stop{align-self:flex-end;min-height:34px;min-width:34px;border:0;border-radius:6px;padding:6px 10px;background:var(--pet-action);color:#fff;font-size:16px}
+#send:hover:not(:disabled){background:#254d9d}
+#stop{font-size:12px;background:var(--pet-bg);border:1px solid var(--pet-border);color:inherit;padding:6px}
+#send.sending{opacity:.65;cursor:wait}
+#error{color:var(--pet-error);margin:0 14px 10px;font-size:12px;line-height:1.55;flex-shrink:0}
+#error:empty{display:none}
+#activity{font-size:12px;color:var(--pet-muted);padding-top:8px}
+#pet-recovery{display:flex;align-items:center;gap:6px;margin:0 12px 8px;padding:7px 9px;border:1px solid var(--pet-border);border-radius:8px;background:var(--pet-field);font-size:12px;color:var(--pet-muted);flex-shrink:0}
+#pet-recovery span{flex:1;min-width:0;overflow-wrap:anywhere}
+#pet-recovery button{flex:none;border:0;border-radius:5px;background:transparent;color:inherit;padding:5px 6px;font-size:12px;min-height:30px}
+#pet-recovery button:hover{background:var(--pet-hover)}
+#recover-send{color:var(--pet-link)!important}
+.pet-shell{position:absolute;bottom:9px;right:10px;width:67px;height:67px;display:flex;align-items:center}
+#pet{width:62px;height:62px;border-radius:14px;border:0;background:transparent;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#pet svg{width:100%;height:100%;pointer-events:none;transform-origin:50% 85%;filter:drop-shadow(0 2px 2px #0002)}
+#pet.held{cursor:grabbing}#pet.held svg{transform:scale(.98)}
+#pet.hopping svg{animation:pet-hop 450ms ease-out}
+#pet:focus-visible{outline:2px solid var(--pet-link);outline-offset:2px}
+.pet-eye{transform-origin:center;transform-box:fill-box;animation:blink 8s infinite}
+#bubble.arriving{animation:panel-appear 160ms ease-out}
+@keyframes blink{0%,95%,99%,100%{transform:scaleY(1)}97%{transform:scaleY(.12)}}
+@keyframes pet-hop{0%,100%{transform:none}25%{transform:scale(1.03,.97)}55%{transform:translateY(-4px)}80%{transform:scale(1.02,.98)}}
+@keyframes panel-appear{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#pet svg,#pet.hopping svg,.pet-eye{transform:none!important}}

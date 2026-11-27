@@ -1,0 +1,22 @@
+/* Settings use one clear label, aligned with its control. */
+.settings-section .setting-row{align-items:center;min-height:60px;padding:11px 0;gap:18px}
+.settings-section .setting-row>div:first-child{flex:1;min-width:110px}
+.settings-section .setting-row strong{display:block;color:var(--text);font-size:14px;font-weight:500;line-height:1.5}
+.settings-section .setting-row>.inline{flex:0 1 auto;justify-content:flex-end;margin-left:auto;max-width:100%;gap:10px}
+.settings-section .setting-row>.setting-input{flex-shrink:0;max-width:100%}
+:root[data-density=compact] .settings-section .setting-row{min-height:52px;padding:8px 0}
+@media(max-width:560px){.settings-section .setting-row{gap:10px 12px;flex-wrap:wrap}.settings-section .setting-row strong{font-size:13px}.settings-section .setting-row>.inline{flex-wrap:wrap}.settings-section .setting-row>.setting-input{margin-left:auto}}
+
+/* Keep account information and actions as two balanced groups. */
+.connection-settings .account-box{display:flex;align-items:center;flex-wrap:wrap;gap:16px;padding:18px 20px;margin:0 0 16px;border-radius:16px}
+.connection-settings .account-box .avatar{flex:0 0 36px;width:36px;height:36px}
+.connection-settings .account-text{flex:1 1 170px;min-width:0}
+.connection-settings .account-text strong{font-size:14px;font-weight:600;line-height:1.5}
+.connection-settings .account-text p{margin:5px 0 0;font-size:11px;line-height:1.65}
+.account-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto;flex-wrap:nowrap;margin-left:auto}
+.account-actions button{white-space:nowrap;min-height:34px;line-height:20px;font-size:12px}
+.account-actions .button{padding:7px 14px;border-radius:11px}
+.account-actions .text-button{padding:7px 10px;border-radius:10px;font-weight:500}
+.account-actions .text-button:hover{background:var(--tint)}
+.connection-settings>.setting-row:last-child{border-bottom:0;padding-bottom:0;min-height:50px}
+@media(max-width:560px){.connection-settings .account-box{padding:14px;gap:12px}.connection-settings .account-text{flex-basis:140px}.account-actions{width:100%;gap:8px}}

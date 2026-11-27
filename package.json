@@ -1,0 +1,32 @@
+{
+  "name": "banxing-companion",
+  "version": "0.9.1",
+  "private": true,
+  "description": "伴行 · 你的个人事务搭档",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.cjs",
+    "test:ui": "node tests/conversations-ui.cjs && node tests/composer-actions-ui.cjs && node tests/vendor-components-ui.cjs && node tests/editor-state-ui.cjs",
+    "package": "node scripts/package.cjs"
+  },
+  "dependencies": {
+    "@awesome.me/webawesome": "3.14.0",
+    "@huggingface/transformers": "^3.8.1",
+    "@xmldom/xmldom": "0.8.15",
+    "jszip": "3.10.2",
+    "mammoth": "^1.12.3",
+    "pdfjs-dist": "^6.3.289",
+    "sql.js": "1.14.2",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "electron": "44.4.2",
+    "playwright-core": "1.63.0"
+  },
+  "overrides": {
+    "@huggingface/transformers": {
+      "sharp": "0.35.5"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+/* Use installed desktop fonts, with native fallbacks on other computers. */
+:root{--font-ui:"Segoe UI","Noto Sans SC","Microsoft YaHei UI",sans-serif}
+body,button,input,select,textarea{font-family:var(--font-ui);font-synthesis:none}
+body{font-weight:400;letter-spacing:normal;text-rendering:auto}
+button,input,select,textarea{letter-spacing:normal}
+h1,h2,h3,.brand strong,.chat-heading strong,.section-title h2,.page-heading h1,.hero h1{font-weight:600;letter-spacing:0}
+.brand strong{font-size:22px;letter-spacing:.02em}
+.nav-btn{font-weight:400}.nav-btn.active,.button,.picker-trigger,.setting-row strong{font-weight:500}
+.message{font-size:14px;line-height:1.8}.message .bubble strong{font-weight:600}.message .role{font-size:11px;font-weight:400}
+#chat-input{font-size:14px;line-height:1.7;font-weight:400}#chat-input::placeholder{font-weight:400;letter-spacing:0}
+.chat-heading strong{font-size:14px}.chat-heading span:not(.tiny-label){line-height:1.6}
+.knowledge-card h2,.daily-intro h1{font-weight:600;letter-spacing:0}.knowledge-definition{line-height:1.8}
+.daily-term strong{font-weight:600}.daily-term p{font-size:13px;line-height:1.75}
+.composer-tools{align-items:center;gap:4px}
+.composer-tool{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:30px;line-height:20px;font-size:12px;font-weight:400;padding:5px 7px}
+.composer-tool>.tool-label{display:block;line-height:20px}
+.composer-tool>svg{display:block;flex:0 0 14px;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#attach-image{display:inline-flex;align-items:center;justify-content:center;width:30px;min-width:30px;height:30px;padding:0;line-height:1}
+#attach-image>svg{width:17px;height:17px;flex-basis:17px}
+.composer-bottom,.composer-bottom .picker-bar{align-items:center}
+.composer-bottom .picker-trigger{display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;min-height:32px;font-size:11px;line-height:18px;padding:7px 9px;font-weight:500}
+.composer-bottom .picker-value{flex:0 1 auto;display:block;line-height:18px;vertical-align:middle}
+.composer-bottom .picker-trigger>svg:last-child{display:block;width:12px;height:12px;flex:0 0 12px;margin:0;align-self:center}
+.composer-bottom .effort-trigger{justify-content:center;min-width:46px}
+#send-chat{line-height:1;padding:0}#send-chat>svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-height:650px){.composer-tool{min-height:28px;padding-top:4px;padding-bottom:4px}#attach-image{height:28px;min-height:28px}}

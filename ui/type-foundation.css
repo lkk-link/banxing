@@ -1,0 +1,70 @@
+/* A local, fixed-label subset of Noto Serif SC. See fonts/OFL.txt. */
+@font-face {
+  font-family:"Banxing Titles";
+  src:url("fonts/BanxingTitles-Semibold.ttf") format("truetype");
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+}
+:root {
+  --font-ui:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI",sans-serif;
+  --font-title:"Banxing Titles","Microsoft YaHei UI",sans-serif;
+  --type-title:28px;
+  --type-section:18px;
+  --type-body:14px;
+  --type-reading:15px;
+  --type-control:14px;
+  --type-caption:12px;
+}
+body,button,input,select,textarea { font-family:var(--font-ui); }
+body { font-synthesis:none; font-weight:400; letter-spacing:normal; }
+button,input,select,textarea { letter-spacing:normal; }
+h1,h2,h3 { text-wrap:balance; overflow-wrap:anywhere; }
+p { text-wrap:pretty; }
+.brand strong,.page-heading h1,.home-welcome h1,.chat-welcome h3,.daily-intro h1 {
+  font-family:var(--font-title);
+  font-weight:600;
+  letter-spacing:0;
+}
+.brand strong { font-size:23px; line-height:1.4; }
+.nav-btn,.button { font-size:var(--type-control); }
+.button.small { font-size:13px; }
+.daily-plan .day-timeline-header h2,.manager-goal h3,.settings-section h2 {
+  font-size:var(--type-section);
+  line-height:1.5;
+  font-weight:600;
+}
+.plan-table td { font-size:var(--type-body); line-height:1.7; }
+.plan-table th,.plan-time>small,.plan-status,.message .role,.tag {
+  font-size:var(--type-caption)!important;
+  line-height:1.5;
+}
+.page-heading h1,.home-welcome h1,.chat-welcome h3,.daily-intro h1 {
+  font-size:var(--type-title);
+  line-height:1.4;
+}
+.daily-intro h1 { font-size:24px; }
+.message .bubble,.message:not(.user) .bubble,.knowledge-definition,.classic-summary,.news-body {
+  font-size:var(--type-reading);
+  line-height:1.85;
+  line-break:strict;
+}
+.message .bubble p { margin-bottom:1em; }
+.message .bubble p:last-child { margin-bottom:0; }
+.message .bubble h3 { font-size:17px; line-height:1.6; font-weight:600; }
+.message .bubble li+li { margin-top:.4em; }
+.message .bubble :not(pre)>code { font-size:.9em; }
+#chat-input { font-size:var(--type-reading); line-height:1.8; }
+.plan-time,.plan-date-field,#date-label,.deadline-label,.summary-meta,.action-summary-meta {
+  font-variant-numeric:lining-nums tabular-nums;
+}
+.plan-time { letter-spacing:0; }
+#background-state,#connection-pill,.plan-summary>span,.manager-goal .goal-top .muted,
+.manager-independent>.muted,.news-group>header span,.news-channel .news-row-toggle small,
+.connection-settings .account-text p,#editor-error { font-size:var(--type-caption); line-height:1.5; }
+@media(max-width:560px) {
+  :root { --type-title:24px; }
+}
+@media(max-height:450px) {
+  .daily-intro h1 { font-size:21px; }
+}

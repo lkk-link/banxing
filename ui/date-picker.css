@@ -1,0 +1,26 @@
+.plan-date-control{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;width:228px;max-width:100%;gap:2px;padding:4px;align-items:center}
+.plan-date-field{position:relative;display:flex;align-items:center;min-width:0;width:100%;max-width:100%}
+.plan-date-field #plan-date{flex:1;min-width:0;width:100%;height:34px;padding:0 30px 0 6px;border:0;line-height:34px;text-align:center;font-family:var(--font-ui);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.15px;background:transparent;box-shadow:none!important}
+.plan-calendar-trigger,.plan-date-arrow{display:grid;place-items:center;width:32px;height:34px;padding:0;border:0;border-radius:9px;background:transparent;color:var(--text)}
+.plan-date-arrow svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.plan-date-field .plan-calendar-trigger{position:absolute;right:0;top:0;width:30px}
+.plan-calendar-trigger:hover,.plan-calendar-trigger[aria-expanded=true],.plan-date-arrow:hover{background:var(--selected)}
+.plan-calendar-trigger svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.plan-calendar{position:fixed;inset:auto;margin:0;padding:12px;border:1px solid var(--hairline);border-radius:19px;background:var(--surface);color:var(--text);box-shadow:0 16px 44px #10182826,0 2px 8px #10182808;overflow:auto;overscroll-behavior:contain;font-family:var(--font-ui);font-size:13px;opacity:0;transform:translateY(5px) scale(.985);transition:opacity .16s ease,transform .2s cubic-bezier(.22,1,.36,1),display .2s allow-discrete,overlay .2s allow-discrete}
+.plan-calendar:popover-open{opacity:1;transform:none}@starting-style{.plan-calendar:popover-open{opacity:0;transform:translateY(5px) scale(.985)}}
+.plan-calendar header{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:12px}
+.plan-calendar button{display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font:inherit;padding:0;min-width:0;transition:background .15s,scale .22s cubic-bezier(.34,1.56,.64,1)}
+.plan-calendar button:hover{background:var(--tint)}.plan-calendar button:active{transform:none;scale:.94}.plan-calendar button:focus-visible{outline:2px solid var(--action);outline-offset:1px}
+.plan-calendar .calendar-period{padding:7px;gap:5px;font-weight:600}.calendar-period svg{width:12px;height:12px;fill:none;stroke:var(--muted);stroke-width:1.5}
+.calendar-nav{display:flex;gap:3px}.calendar-nav button{width:30px;height:30px}.calendar-nav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.calendar-weekdays,.calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.calendar-weekdays{margin-bottom:6px;color:var(--muted);font-size:11px;text-align:center;line-height:25px}
+.calendar-days .calendar-day{height:32px;position:relative;font-size:12px;font-variant-numeric:tabular-nums}.calendar-day.outside-month{color:var(--muted);opacity:.65}
+.plan-calendar .calendar-day[aria-current=date]{border-color:color-mix(in srgb,var(--action) 36%,transparent);font-weight:600}
+.plan-calendar button[aria-pressed=true],.plan-calendar button[aria-pressed=true]:hover{background:var(--action);color:#fff;opacity:1;box-shadow:0 2px 7px color-mix(in srgb,var(--action) 20%,transparent)}
+.plan-calendar button:disabled{opacity:.25;pointer-events:none}
+.calendar-year{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;padding:0 5px 12px}.calendar-year input{width:88px;min-width:0;padding:7px;border:1px solid var(--hairline);border-radius:9px;text-align:center;font:inherit;font-variant-numeric:tabular-nums;background:var(--tint);color:var(--text)}
+.calendar-months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.calendar-months button{min-height:37px}
+@container workspace (max-width:260px){.plan-date-control{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:0}.plan-date-field{grid-column:1/-1;grid-row:1;width:100%;padding:0}.plan-date-field #plan-date{height:34px;width:100%;padding:0 30px;grid-column:auto;grid-row:auto}.plan-date-control>.plan-date-arrow{width:100%;height:28px}}
+@media(prefers-reduced-motion:reduce){.plan-calendar,.plan-calendar button{transition:none}.plan-calendar button:active{scale:1}}
+
+.plan-calendar:not(:popover-open){pointer-events:none}

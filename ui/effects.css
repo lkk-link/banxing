@@ -1,0 +1,29 @@
+/* Glass is limited to app surfaces; the Windows window remains resizable. */
+body{isolation:isolate}.shell{position:relative;z-index:1}.sidebar{z-index:2}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 50% 50% at 17% 20%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 76%),radial-gradient(ellipse 45% 45% at 86% 82%,#a89ce533,transparent 74%),radial-gradient(ellipse 28% 36% at 68% 13%,#80d7f527,transparent 78%);transition:opacity .25s}
+:root[data-glow=on] body::before{opacity:1}
+:root[data-glow=on] .hero{background:radial-gradient(ellipse at 98% 10%,color-mix(in srgb,var(--accent) 19%,transparent),transparent 66%),linear-gradient(115deg,color-mix(in srgb,var(--surface) 90%,transparent),color-mix(in srgb,var(--surface) 62%,transparent));box-shadow:inset 0 1px 0 #ffffff36,0 8px 30px color-mix(in srgb,var(--accent) 8%,transparent);border:1px solid color-mix(in srgb,var(--accent) 12%,transparent)}
+:root[data-glow=on] .hero-art{border-color:var(--accent);opacity:.24;filter:drop-shadow(0 0 13px color-mix(in srgb,var(--accent) 28%,transparent))}
+:root[data-glow=on] .brand-mark{box-shadow:inset 0 1px 0 #ffffff35,0 4px 22px color-mix(in srgb,var(--accent) 26%,transparent)}
+:root[data-glow=on] .button.primary,:root[data-glow=on] #send-chat{box-shadow:inset 0 1px 0 #ffffff2e,0 4px 16px color-mix(in srgb,var(--accent) 20%,transparent)}
+:root[data-glow=on] .picker-trigger:hover,:root[data-glow=on] .picker-trigger[aria-expanded=true]{box-shadow:inset 0 1px 0 #ffffff26,0 3px 18px color-mix(in srgb,var(--accent) 14%,transparent)}
+:root[data-glow=on] .goal-card:hover,:root[data-glow=on] .style-preset:hover{box-shadow:inset 0 1px 0 #ffffff20,0 5px 20px color-mix(in srgb,var(--accent) 10%,transparent);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+:root[data-glow=on] .chat-welcome .orb{box-shadow:inset 0 1px 0 #ffffff25,0 0 38px color-mix(in srgb,var(--accent) 13%,transparent)}
+:root[data-glass=on]{--elevated:rgba(255,255,255,.86)}:root[data-glass=on][data-theme=dark]{--elevated:rgba(39,39,44,.86)}
+:root[data-glass=off]{--elevated:var(--surface)}
+:root[data-glass=on] .sidebar{background:color-mix(in srgb,var(--surface-2) 66%,transparent);backdrop-filter:blur(28px) saturate(1.2);border-right:1px solid color-mix(in srgb,var(--text) 7%,transparent)}
+:root[data-glass=on] .topbar{background:color-mix(in srgb,var(--surface-2) 83%,transparent);backdrop-filter:blur(30px) saturate(1.2);box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--surface) 30%,transparent)}
+:root[data-glass=on] .chat-panel{background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(30px) saturate(1.15);box-shadow:inset 1px 0 0 color-mix(in srgb,var(--surface) 40%,transparent)}
+:root[data-glass=on] .chat-footer{background:transparent}
+:root[data-glass=on] .panel,:root[data-glass=on] .metric,:root[data-glass=on] .goal-card,:root[data-glass=on] .profile-card,:root[data-glass=on] .task-row{background:color-mix(in srgb,var(--surface) 85%,transparent);backdrop-filter:blur(16px);border-color:color-mix(in srgb,var(--surface) 70%,var(--border));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--surface) 80%,transparent),0 4px 18px #141e2f05}
+:root[data-glass=on] .picker-trigger{background:color-mix(in srgb,var(--canvas) 65%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--surface) 72%,transparent)}
+:root[data-glass=on] .picker-trigger:hover,:root[data-glass=on] .picker-trigger[aria-expanded=true]{background:var(--selected)}
+:root[data-glass=on] .picker-popover{backdrop-filter:blur(32px) saturate(1.35);box-shadow:inset 0 1px 0 #ffffff30,0 16px 55px #00000021,0 0 0 1px #ffffff06}
+:root[data-glass=on] dialog{background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(28px)}
+:root[data-glass=off] .topbar{background:var(--surface-2)}
+:root[data-glass=off] .topbar,:root[data-glass=off] .picker-popover,:root[data-glass=off] .toast{backdrop-filter:none}
+.brand-mark,.button.primary,#send-chat{background:var(--action,var(--accent));color:#fff}
+.brand-mark{background:transparent;flex-shrink:0}.brand-mark img{display:block;width:100%;height:100%;border-radius:inherit}.metric .label,.task-body .task-meta{color:var(--muted)}.day-col.today{border-color:var(--hairline)}.day-col.today .day-head b{background:var(--action,var(--accent));color:white}
+.text-button{color:light-dark(var(--action,var(--accent)),color-mix(in srgb,var(--accent) 75%,white))}
+@media(prefers-reduced-transparency:reduce){:root[data-glass=on] .sidebar,:root[data-glass=on] .chat-panel,:root[data-glass=on] .panel,:root[data-glass=on] .metric,:root[data-glass=on] .goal-card,:root[data-glass=on] .profile-card,:root[data-glass=on] .task-row,:root[data-glass=on] .picker-popover,:root[data-glass=on] dialog{background:var(--surface);backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){body::before{transition:none}}

@@ -1,0 +1,36 @@
+.zoom-controls{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;max-width:100%;margin-left:auto}
+.zoom-combobox{display:flex;align-items:center;min-height:38px;border:1px solid var(--hairline);border-radius:12px;padding:0 6px 0 12px;background:var(--canvas);font-size:12px;color:var(--muted)}
+.zoom-combobox input{width:3ch;text-align:right;line-height:20px;min-width:0;padding:7px 0;border:0;background:transparent;color:var(--text);font-size:12px;font-variant-numeric:tabular-nums}
+.zoom-combobox input:focus{outline:none;box-shadow:none!important}
+.zoom-combobox:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.zoom-combobox button{display:grid;place-items:center;margin-left:7px;padding:0;width:28px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--muted)}
+.zoom-combobox button:hover{background:var(--tint);color:var(--text)}
+.zoom-combobox svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s}.zoom-combobox [aria-expanded=true] svg{transform:rotate(180deg)}
+.zoom-picker{position:fixed;inset:auto;margin:0;padding:6px;border:1px solid var(--hairline);border-radius:16px;background:var(--surface);color:var(--text);box-shadow:0 12px 36px #10182824;overflow:auto;opacity:0;transform:translateY(-4px);transition:opacity .16s,transform .16s,display .16s allow-discrete,overlay .16s allow-discrete}
+.zoom-picker:popover-open{opacity:1;transform:none}@starting-style{.zoom-picker:popover-open{opacity:0;transform:translateY(-4px)}}
+.zoom-picker button{display:flex;align-items:center;width:100%;min-height:36px;padding:8px 11px;margin:2px 0;border:0;border-radius:10px;background:transparent;color:var(--text);font:inherit;font-size:12px;text-align:left}
+.zoom-picker button:hover,.zoom-picker button:focus-visible{background:var(--tint);outline:none}.zoom-picker [aria-selected=true]{background:var(--selected);font-weight:600}.zoom-picker [aria-selected=true]::after{content:'✓';margin-left:auto;color:var(--accent)}
+:root[data-glass=on] .zoom-picker{background:var(--elevated);backdrop-filter:blur(24px)}
+@media(prefers-reduced-motion:reduce){.zoom-picker,.zoom-combobox svg{transition:none;transform:none}}
+@media(prefers-reduced-transparency:reduce){:root[data-glass=on] .zoom-picker{background:var(--surface);backdrop-filter:none}}
+.zoom-combobox>span{margin-left:2px;line-height:20px}
+/* At high zoom the navigation becomes a compact top row instead of squeezing the page. */
+@media(max-width:420px){
+ body{display:flex;flex-direction:column;height:100vh}
+ .sidebar{position:relative;inset:auto;width:100%;height:40px;min-height:40px;padding:3px 8px;flex-direction:row;border-right:0;border-bottom:1px solid var(--hairline);overflow-x:auto}
+ .sidebar .brand,.sidebar .sidebar-bottom{display:none}
+ .sidebar nav{display:flex;flex-direction:row;justify-content:space-around;gap:3px;width:100%;min-width:200px}
+ .sidebar .nav-btn{padding:5px 9px;min-height:32px;flex:1}.sidebar .nav-btn svg{width:18px;height:18px}
+ .shell{margin-left:0;height:calc(100vh - 40px);min-height:0;width:100%}
+ .topbar{height:44px;padding:0 6px}.topbar .top-actions{gap:3px}.window-controls{gap:1px;padding-left:5px}.topbar .connection-pill{display:none}
+ .topbar .titlebar-button{width:32px;min-width:32px;flex-basis:32px;height:30px;min-height:30px}
+ main{padding:14px 10px}.panel,.settings-section{padding:14px}.settings-section .setting-row{gap:8px;flex-wrap:wrap}
+ .settings-section .setting-row>div:first-child{flex-basis:100%}.settings-section .setting-row>.toggle{margin-left:auto}
+ .theme-presets{flex-wrap:wrap}.style-preset{flex:1 1 70px}
+ .page-heading h1,.hero h1{font-size:22px}.metrics{grid-template-columns:1fr}.account-box .account-text{min-width:0}
+ .composer-bottom,.picker-bar{flex-wrap:wrap}.model-controls{min-width:0}.model-trigger{min-width:0}
+ .chat-footer{max-height:70%;overflow:auto;padding:8px}.chat-messages{min-height:24px;padding:10px}
+ .setting-input,.settings-section .setting-row>.setting-input{max-width:100%}
+ dialog{padding:14px}.dialog-heading h2{font-size:18px}
+}
+@media(max-width:239px){body{min-width:240px;overflow:auto}.shell{min-width:240px;min-height:180px}.sidebar{min-width:240px}.topbar{position:sticky;top:0}}

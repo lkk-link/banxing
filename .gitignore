@@ -1,0 +1,26 @@
+node_modules/
+data/
+test-results/
+*.log
+work/
+playwright-report/
+.env
+.env.*
+.codex/
+agent-runtime/
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+
+# Local model files can be restored with scripts/download-translation.cjs.
+/models/**
+!/models/Xenova/
+!/models/Xenova/opus-mt-en-zh/
+!/models/Xenova/opus-mt-en-zh/download-manifest.json
+
+# Older design drafts and machine-specific verification notes stay local.
+/DESIGN*.md
+/VERIFICATION.md
+/docs/superpowers/specs/

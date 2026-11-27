@@ -1,0 +1,59 @@
+/* Motion adds continuity to existing controls; it never changes the workspace grid. */
+:root {
+ --motion-quick:120ms;
+ --motion-enter:240ms;
+ --motion-exit:160ms;
+ --motion-settle:cubic-bezier(.16,1,.3,1);
+ --motion-spring:cubic-bezier(.2,.8,.25,1.08);
+}
+
+/* The selected surface travels; labels, focus rings and hit areas stay in place. */
+#main .sliding-segments { position:relative; isolation:isolate; }
+#main .segment-slider {
+ display:block; position:absolute; z-index:0; pointer-events:none; border-radius:5px;
+ background:var(--selected); transform-origin:0 0;
+}
+#main .sliding-segments>button { position:relative; z-index:1; }
+#main .sliding-segments>button:is(.selected,[aria-selected=true],[aria-pressed=true]) {
+ background:transparent; color:var(--focus); box-shadow:none;
+}
+#main .sliding-segments[data-motion-style=underline]>.segment-slider { background:var(--focus); border-radius:2px; }
+#main .settings-tabs.sliding-segments>button[aria-selected=true]::after { display:none; }
+.home-view-slider:not(.segment-slider) { display:none; }
+
+/* Small, interruptible press feedback without moving the hit target's layout. */
+body :is(.button,.text-button,.nav-btn,.view-button,.filter-chip,.news-kind,.icon-button,.composer-tool,.picker-trigger,.plan-date-arrow,.plan-calendar-trigger,.home-period-arrow,.conversation-header button,.chat-suggestions button),
+#chat-form :is(#send-chat,#stop-chat,.composer-tool,.picker-trigger) {
+ transition:background-color var(--motion-quick) ease,color var(--motion-quick) ease,border-color var(--motion-quick) ease,scale 240ms var(--motion-spring);
+}
+body :is(.button,.text-button,.nav-btn,.view-button,.filter-chip,.news-kind,.icon-button,.composer-tool,.picker-trigger,.plan-date-arrow,.plan-calendar-trigger,.home-period-arrow,.conversation-header button,.chat-suggestions button):active:not(:disabled),
+#chat-form :is(#send-chat,#stop-chat,.composer-tool,.picker-trigger):active:not(:disabled) { scale:.975; }
+.toggle { transition:background-color 160ms ease; }
+.toggle::before { transition:transform 240ms var(--motion-spring); }
+
+/* Native top-layer state owns focus, dismissal and interaction throughout. */
+body dialog,body [popover],body .picker-popover.soft-popover {
+ opacity:0; transform:translateY(8px) scale(.985);
+ transition:opacity var(--motion-exit) ease,transform var(--motion-exit) var(--motion-settle),display var(--motion-exit) allow-discrete,overlay var(--motion-exit) allow-discrete;
+}
+body dialog[open],body [popover]:popover-open,body .picker-popover.soft-popover:popover-open {
+ opacity:1; transform:translateY(0) scale(1); animation:none;
+ transition-duration:var(--motion-enter);
+}
+body dialog:not([open]),body [popover]:not(:popover-open) { pointer-events:none; }
+body dialog::backdrop { opacity:0; transition:opacity var(--motion-exit) ease,display var(--motion-exit) allow-discrete,overlay var(--motion-exit) allow-discrete; }
+body dialog[open]::backdrop { opacity:1; transition-duration:var(--motion-enter); }
+@starting-style {
+ body dialog[open],body [popover]:popover-open,body .picker-popover.soft-popover:popover-open { opacity:0; transform:translateY(8px) scale(.985); }
+ body dialog[open]::backdrop { opacity:0; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+ body dialog,body [popover],body .picker-popover.soft-popover { transform:none!important; transition:none!important; }
+ body button:active:not(:disabled),#chat-form :is(#send-chat,#stop-chat,.composer-tool,.picker-trigger):active:not(:disabled) { scale:1!important; }
+}
+@media(forced-colors:active) {
+ #main .segment-slider { background:Highlight; }
+ #main .sliding-segments>button:is(.selected,[aria-selected=true],[aria-pressed=true]) { color:HighlightText; }
+ #main .sliding-segments[data-motion-style=underline]>button[aria-selected=true] { color:Highlight; }
+}

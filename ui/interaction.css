@@ -1,0 +1,83 @@
+/* Quiet empty states; actual content and error messages remain visible. */
+.quiet-empty,.goals-empty{padding:32px 24px;color:var(--muted);font-size:14px}
+.goals-empty p{margin:0}
+.plan-empty{padding:32px 12px}
+.plan-empty strong{font-size:14px;font-weight:500;color:var(--muted)}
+.chat-welcome{padding:28px 4px}
+.chat-welcome h3{font-size:20px;font-weight:550;line-height:1.5;margin:18px 0}
+.chat-welcome .orb{width:44px;height:44px;font-size:25px;margin-bottom:16px;box-shadow:none;filter:none}
+.news-channel .news-row-toggle small{white-space:nowrap}
+
+/* Predictable hit areas and one restrained press response. */
+button,a,input,select,summary,label.setting-switch{touch-action:manipulation}
+button{-webkit-tap-highlight-color:transparent}
+:is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:is(.button,.text-button,.filter-chip,.view-button,.news-kind,.news-group-toggle,.conversation-header button,.conversation-tabs button,.conversation-row button,.composer-tool,.picker-trigger,.reply-actions button,.reply-code button,.plan-date-arrow,.plan-calendar-trigger){
+ min-height:36px;
+ transition:background-color 160ms ease,color 160ms ease,box-shadow 160ms ease,scale 240ms cubic-bezier(.2,.8,.25,1.2);
+}
+:is(.button,.text-button,.filter-chip,.view-button,.news-kind,.news-group-toggle,.conversation-header button,.conversation-tabs button,.conversation-row button,.composer-tool,.picker-trigger,.reply-actions button,.reply-code button,.plan-date-arrow,.plan-calendar-trigger):active:not(:disabled){transform:none;scale:.97}
+button:disabled{cursor:default}
+.text-button{padding-inline:10px;border-radius:10px}
+.conversation-row{gap:4px}
+.conversation-small{flex-basis:36px;height:36px}
+#new-conversation,#attach-image{width:36px;min-width:36px;padding:0;justify-content:center}
+.reply-actions{opacity:.85}
+.composer-bottom .picker-trigger{font-size:12px;min-height:36px}
+.plan-date-control{grid-template-columns:40px minmax(0,1fr) 40px;width:260px}
+.plan-date-arrow{width:40px;height:40px}
+.plan-date-field #plan-date{height:40px;line-height:40px;font-size:15px;padding:0 36px 0 4px}
+.plan-date-field .plan-calendar-trigger{width:36px;height:40px}
+.calendar-nav button{width:36px;height:36px}
+.calendar-days .calendar-day{height:36px;font-size:13px}
+.calendar-months button{min-height:40px}
+.plan-date-arrow svg,.calendar-nav svg{width:20px;height:20px}
+.settings-section .setting-switch{cursor:pointer;border-radius:10px;padding-inline:8px;margin-inline:-8px}
+.setting-switch .setting-label{flex:1;min-width:0}
+.setting-switch:focus-within{background:var(--tint)}
+@media(hover:hover){.setting-switch:hover{background:var(--tint)}}
+.setting-switch:active .toggle::before{width:25px}
+.setting-switch:active .toggle:checked::before{transform:translateX(15px)}
+.toggle::before{transition:transform 200ms cubic-bezier(.2,.8,.25,1.2),width 140ms ease}
+
+/* Touch screens, including laptops with both a mouse and a touch panel. */
+@media(any-pointer:coarse){
+ :is(.button,.text-button,.icon-button,.filter-chip,.view-button,.news-kind,.news-group-toggle,.conversation-header button,.conversation-tabs button,.conversation-row button,.composer-tool,.picker-trigger,.reply-actions button,.reply-code button,.chat-suggestions button,.style-preset,.file-menu button,.project-browser button,#project-toggle){min-height:44px;min-width:44px}
+ .conversation-small{flex-basis:44px;height:44px}
+ #new-conversation,#attach-image{width:44px;min-width:44px}
+ #chat-form #send-chat,#chat-form #stop-chat{width:44px;height:44px;min-width:44px}
+ .composer-action-shell{width:44px;height:44px;flex:0 0 44px}
+ .conversation-row,.manager-actions,.composer-tools{gap:6px}
+ .chat-suggestions{flex-wrap:wrap}
+ .reply-process summary{min-height:44px;display:flex;align-items:center}
+ .setting-row input:not([type=checkbox]):not([type=color]),.setting-row select,.setting-row .picker-trigger{min-height:44px}
+ .settings-section .setting-switch{min-height:60px;flex-wrap:nowrap}
+ .settings-section .setting-switch>.toggle{margin-left:0}
+ .plan-date-control{grid-template-columns:44px minmax(0,1fr) 44px;width:286px}
+ .plan-date-control>.plan-date-arrow{width:44px;height:44px;min-height:44px}
+ .plan-date-field #plan-date{height:44px;line-height:44px;padding-right:44px}
+ .plan-date-field .plan-calendar-trigger{width:44px;height:44px}
+ .calendar-nav{gap:6px}
+ .calendar-nav button{width:44px;height:44px}
+ .plan-calendar .calendar-period,.calendar-months button{min-height:44px}
+ .calendar-days{gap:2px}
+ .calendar-days .calendar-day{height:44px;font-size:14px}
+ .year-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,352px),1fr))}
+ .month-card{overflow:auto;overscroll-behavior-x:contain}
+ .month-grid,.mini-month .month-grid{min-width:320px;gap:2px}
+ .mini-month .month-day{min-height:44px}
+ .mini-month .month-day strong{font-size:12px}
+ .attachment-remove{position:static;width:44px;height:44px;margin:2px auto 0;display:grid;place-items:center;border-radius:10px}
+ .attachment-thumb{min-height:44px}
+ .file-chip button{min-width:44px;min-height:44px}
+ .message-actions button{min-height:44px}
+}
+@container workspace (max-width:260px){
+ .plan-date-control{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .plan-date-control>.plan-date-arrow{width:100%}
+ .plan-date-field #plan-date{padding-left:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ button,.toggle::before{transition:none!important}
+ button:active:not(:disabled){scale:1!important}
+}
